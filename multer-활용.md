@@ -22,5 +22,6 @@ ex. AWS EC2 (Elastic Compute Cloud)
 # **테스트 방법**
 * **Post Man** : Body - form-data
 * **ThunderClient** : Body - form - Files (profileImage / 파일 업로드)
+![multer 성공](https://github.com/HoneyTouse/HoneyTouse_BE/assets/127278410/02852b28-20ed-4d9b-b0f2-b05e93720154)
 
 # **우리 서버에서의 이미지 처리 로직**
