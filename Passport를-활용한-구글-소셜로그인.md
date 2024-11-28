@@ -30,26 +30,33 @@
 
 # 구글 소셜로그인 구현 시 고려한 사항
 
-## 0. 서버 기본 구조대로 진행하지 않은 이유
-- Passport가 미들웨어이기 때문에 라우터에서 처리해야 하기 때문임.
-- Passport 미들웨어를 라우터에서 사용하지 않고, 서버의 기본 구조(라우터 → 컨트롤러 → 서비스) 방식으로 진행하게 된다면<i>(예: 서비스단에서 passport를 활용)</i> 인증 과정이 완료되지 않아 요청이 pending 상태로 남게 됨.
+## 1. 기본 서버 구조를 따르지 않은 이유
+- Passport가 **미들웨어**이기 때문에 **인증과정을 라우터 레벨에서 직접 처리**해야 하기 때문임.
+- Passport 미들웨어를 라우터에서 사용하지 않고, 서버의 기본 구조(라우터 → 컨트롤러 → 서비스) 방식으로 진행하게 된다면<i>(예: 서비스단에서 passport를 활용)</i>, 인증 과정이 완료되지 않아 **요청이 pending 상태**로 남게 됨.
 
-## 1. 쿼리 스트링 대신 쿠키를 사용한 이유 
+## 2. 쿼리 스트링 대신 쿠키를 사용한 이유 
 - 개발 환경에서는 res.redirect()로 쿼리 스트링에 토큰을 담아 리다이렉션하는 방식이 잘 동작하였음.
-- 하지만 배포 환경에서는 URL에 토큰을 쿼리 스트링으로 포함시키면, 리다이렉션 된 페이지(클라이언트의 메인페이지)에서 토큰이 사라지는 현상이 발행하였음.
-- 쿼리스트링으로 토큰을 전달하면 URL로 전송되기 때문에 노출의 위험이 있음.
-→ 쿠키에 토큰을 담는 로직으로 변경함.
+- 하지만 배포 환경에서 아래와 같은 문제가 있었음.
+-** 리다이렉션시 토큰 소실** : URL에 토큰을 쿼리 스트링으로 포함시키면, 리다이렉션된 페이지(클라이언트의 메인페이지)에서 토큰이 사라지는 현상이 발행하였음.
+- **URL 토큰 노출 위험** : 쿼리스트링으로 토큰을 전달하면 URL로 전송되기 때문에 노출의 위험이 있음.
+→ **쿠키에 토큰을 담는 로직으로 변경**함.
 
-## 2. res.json이나 res.send 대신 res.redirect를 사용하는 이유
-- auth/google API 이후 `auth/google/callback`을 호출하게 되는데, 이 구글 콜백처리 같은 경우 우리 서버에서 호출되는 것이므로 우리 서버가 클라이언트가 됨.
-- 따라서 `auth/google/callback`의 response는 우리 서버로 전송이 됨.
-- 그러므로 프론트엔드 주소를 넣어서 리다이렉션 처리를 해야됨.
+## 3. res.json이나 res.send 대신 res.redirect를 사용하는 이유
+- 구글 인증 콜백(`auth/google/callback`)은 **우리 서버가 클라이언트**로 동작하는 특수한 상황임.
+- 따라서 **response는 우리 서버로 전송**되며, 최종적으로 프론트엔드 주소로 리다이렉션해야 함.
 
 ---
 
-#### 참고 링크
-- https://www.npmjs.com/package/passport-oauth2-middleware
-- https://www.passportjs.org/concepts/authentication/middleware/
-- https://www.passportjs.org/packages/passport-google-oauth20/
-- https://upscalix.medium.com/how-to-implement-google-oauth-2-with-passport-in-express-application-cb37ea118f44
-- https://ko.javascript.info/cookie#ref-237
+### 참고 링크
+- **passport 관련**
+  - https://www.npmjs.com/package/passport-oauth2-middleware
+  - https://www.passportjs.org/concepts/authentication/middleware/
+  - https://www.passportjs.org/packages/passport-google-oauth20/
+  - https://upscalix.medium.com/how-to-implement-google-oauth-2-with-passport-in-express-application-cb37ea118f44
+
+- **쿠키 관련**
+  - https://ko.javascript.info/cookie#ref-237
+
+- **구글 소셜로그인 관련**
+  - https://developers.google.com/identity/protocols/oauth2/web-server?hl=ko#authorization-errors-redirect-uri-mismatch
+  - https://cloud.google.com/identity-platform/docs/use-rest-api?hl=ko
