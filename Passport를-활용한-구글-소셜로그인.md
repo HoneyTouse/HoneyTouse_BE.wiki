@@ -47,7 +47,9 @@
 
 ---
 
-## 참고 링크
-
-https://www.passportjs.org/packages/passport-google-oauth20/
-https://upscalix.medium.com/how-to-implement-google-oauth-2-with-passport-in-express-application-cb37ea118f44
+#### 참고 링크
+- https://www.npmjs.com/package/passport-oauth2-middleware
+- https://www.passportjs.org/concepts/authentication/middleware/
+- https://www.passportjs.org/packages/passport-google-oauth20/
+- https://upscalix.medium.com/how-to-implement-google-oauth-2-with-passport-in-express-application-cb37ea118f44
+- https://ko.javascript.info/cookie#ref-237
