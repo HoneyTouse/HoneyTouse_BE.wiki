@@ -1,5 +1,16 @@
-# 인증과 인가
+> ### [인증과 인가](인증과-인가)
+> - 인증 (Authentication)
+> - 인가 (Authorization)
+> - 구글 소셜 로그인에서 인증과 인가
+> ### [GoogleStrategy와 Passport 처리 순서](GoogleStrategy와-Passport-처리-순서)
+> ### [구글 소셜로그인 구현 시 고려한 사항](#구글-소셜로그인-구현-시-고려한-사항)
+> 1. 기본 서버 구조를 따르지 않은 이유
+> 2. 쿼리 스트링 대신 쿠키를 사용한 이유
+> 3. res.json이나 res.send 대신 res.redirect를 사용하는 이유
 
+---
+
+# 인증과 인가
 ## 인증 (Authentication)
 - 사용자가 <b>`누구인지`</b>를 확인하는 과정
 - "누구인가"
