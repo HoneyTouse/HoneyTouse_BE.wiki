@@ -1,7 +1,7 @@
-> ### MongoDB의 트랜잭션
-> - [트랜잭션과 ACID]
-> - [MongoDB의 트랜잭션]()
-> ### 우리 서버에서의 트랜잭션 처리
+> ### [MongoDB의 트랜잭션](https://github.com/HoneyTouse/HoneyTouse_BE/wiki/Mongoose%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC-%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B2%84%EC%97%90%EC%84%9C%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%B2%98%EB%A6%AC#mongodb%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98transaction)
+> - 트랜잭션과 ACID
+> - MongoDB의 트랜잭션
+> ### [우리 서버에서의 트랜잭션 처리](https://github.com/HoneyTouse/HoneyTouse_BE/wiki/Mongoose%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98%EA%B3%BC-%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B2%84%EC%97%90%EC%84%9C%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%B2%98%EB%A6%AC#%EC%9A%B0%EB%A6%AC-%EC%84%9C%EB%B2%84%EC%97%90%EC%84%9C%EC%9D%98-%ED%8A%B8%EB%9E%9C%EC%9E%AD%EC%85%98-%EC%B2%98%EB%A6%AC-1)
 > 1. misc 폴더 안에 transactionUtils.js 모듈 생성
 > 2. 해당 모듈에 대한 테스트를 jest로 작성
 > 3. Service 모듈의 일부 메서드에 withTransaction 적용
@@ -20,10 +20,10 @@
 
 | 항목         | 내용                |
 |--------------|---------------------|
-| 원자성 <br> (Atomicity)   | • 트랜잭션과 관련된 작업들이 부분적으로 실행되다가 중단되지 않는 것을 보장하는 능력 <br> ex. 자금 이체는 성공할 수도 실패할 수도 있지만 보내는 쪽에서 돈을 빼 오는 작업만 성공하고 받는 쪽에 돈을 넣는 작업을 실패해서는 안 된다.  |
-| 일관성 <br> 정합성 <br> (Consistency)   | • 트랜잭션 처리 전과 처리 후 데이터 모순이 없는 상태를 유지하는 것 <br> • 무결성 제약이 모든 계좌는 잔고가 있어야 한다면 이를 위반하는 트랜잭션은 중단된다.              |
-| 고립성 <br> 격리 <br> (Isolation)  | • 트랜잭션을 수행 시 다른 트랜잭션의 연산 작업이 끼어들지 못하도록 보장하는 것 <br> • 트랜잭션 밖에 있는 어떤 연산도 중간 단계의 데이터를 볼 수 없으며, 트랜잭션 실행내역은 연속적이어야 함.              |
-| 영속성 <br> 지속성 <br>(Durability)    | • 성공적으로 수행된 트랜잭션은 영원히 반영되어야 함을 의미함. <br> • 시스템 문제, DB 일관성 체크 등을 하더라도 유지되어야 함을 의미함.         |
+| <b>원자성 <br> (Atomicity)</b>   | • 트랜잭션과 관련된 작업들이 부분적으로 실행되다가 중단되지 않는 것을 보장하는 능력 <br> ex. 자금 이체는 성공할 수도 실패할 수도 있지만 보내는 쪽에서 돈을 빼 오는 작업만 성공하고 받는 쪽에 돈을 넣는 작업을 실패해서는 안 된다.  |
+| <b>일관성 <br> 정합성 <br> (Consistency)</b>   | • 트랜잭션 처리 전과 처리 후 데이터 모순이 없는 상태를 유지하는 것 <br> • 무결성 제약이 모든 계좌는 잔고가 있어야 한다면 이를 위반하는 트랜잭션은 중단된다.              |
+| <b>고립성 <br> 격리 <br> (Isolation)</b>  | • 트랜잭션을 수행 시 다른 트랜잭션의 연산 작업이 끼어들지 못하도록 보장하는 것 <br> • 트랜잭션 밖에 있는 어떤 연산도 중간 단계의 데이터를 볼 수 없으며, 트랜잭션 실행내역은 연속적이어야 함.              |
+| <b>영속성 <br> 지속성 <br>(Durability)</b>    | • 성공적으로 수행된 트랜잭션은 영원히 반영되어야 함을 의미함. <br> • 시스템 문제, DB 일관성 체크 등을 하더라도 유지되어야 함을 의미함.         |
 
 ## **Mongoose의 트랜잭션 처리**
 
@@ -91,6 +91,8 @@ module.exports = withTransaction;
 
 ```
 </details>
+
+<br>
 
 ## 2. 해당 모듈에 대한 테스트를 jest로 작성
 - MongoDB 메모리 서버와 User 모델을 사용하여 트랜잭션이 정상적으로 커밋 및 롤백되는지, 오류 발생 시 로그가 적절히 기록되는지 확인하는 테스트를 작성함.
@@ -228,6 +230,9 @@ describe('withTransaction', () => {
 ![트랜잭션유틸테스트](https://github.com/user-attachments/assets/5eb1486e-5035-4795-9bca-e5f08f3301e3)
 
 </details>
+
+<br>
+
 
 ## 3. Service 모듈에 withTransaction 적용
 - 서비스 함수들 중 단일 메서드가 **두 개 이상의 작업을 동시에 처리**하는 **데이터 생성 및 수정 작업**에 적용됨. <br>
