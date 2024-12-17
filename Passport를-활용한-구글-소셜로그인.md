@@ -1,8 +1,8 @@
-> ### [인증과 인가](인증과-인가)
+> ### [인증과 인가](#인증과-인가)
 > - 인증 (Authentication)
 > - 인가 (Authorization)
 > - 구글 소셜 로그인에서 인증과 인가
-> ### [GoogleStrategy와 Passport 처리 순서](GoogleStrategy와-Passport-처리-순서)
+> ### [GoogleStrategy와 Passport 처리 순서](#googlestrategy와-passport-처리-순서)
 > ### [구글 소셜로그인 구현 시 고려한 사항](#구글-소셜로그인-구현-시-고려한-사항)
 > 1. 기본 서버 구조를 따르지 않은 이유
 > 2. 쿼리 스트링 대신 쿠키를 사용한 이유
